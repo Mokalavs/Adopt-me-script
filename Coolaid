@@ -1,0 +1,21 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+local function spawnPet(player, petName)
+    local pet = ReplicatedStorage:FindFirstChild(petName):Clone()
+    if pet then
+        pet.Parent = player.Character
+    else
+        warn("Pet not found!")
+    end
+end
+
+local function onSpawnPetRequest(player, petName)
+    if player.Character then
+        spawnPet(player, petName)
+    else
+        warn("Player has no character!")
+    end
+end
+
+ReplicatedStorage:WaitForChild("SpawnPet").OnServerEvent:Connect(onSpawnPetRequest)
